@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucy - Backend & Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #164e63 50%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(34, 197, 233, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-gradient::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0px, 0px); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.3);
+        }
+
+        .project-card {
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .tablet-device {
+            perspective: 1200px;
+            position: relative;
+        }
+
+        .tablet-screen {
+            transform: rotateX(15deg) rotateZ(-25deg);
+            transition: transform 0.6s ease;
+            box-shadow:
+                -30px 40px 80px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(34, 197, 233, 0.3);
+            border: 8px solid #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #0ea5e9 100%);
+        }
+
+        .tablet-screen:hover {
+            transform: rotateX(12deg) rotateZ(-25deg);
+        }
+
+        .screen-content {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .code-cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% { opacity: 1; }
+            50%, 99% { opacity: 0; }
+        }
+
+        .programmer-silhouette {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-slate-900 bg-opacity-95 backdrop-blur z-50 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                Lucy
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-100">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <!-- Desktop menu -->
+            <div id="nav-menu" class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link text-slate-300 hover:text-indigo-400">소개</a>
+                <a href="#skills" class="nav-link text-slate-300 hover:text-indigo-400">기술</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-indigo-400">프로젝트</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-indigo-400">연락처</a>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-nav" class="hidden md:hidden bg-slate-800 border-t border-slate-700">
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#about" class="text-slate-300 hover:text-indigo-400">소개</a>
+                <a href="#skills" class="text-slate-300 hover:text-indigo-400">기술</a>
+                <a href="#projects" class="text-slate-300 hover:text-indigo-400">프로젝트</a>
+                <a href="#contact" class="text-slate-300 hover:text-indigo-400">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="text-center fade-in relative z-10">
+            <div class="mb-6">
+                <div class="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-code text-white text-5xl"></i>
+                </div>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-black mb-4">
+                <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                    루시
+                </span>
+            </h1>
+
+            <h2 class="text-3xl md:text-4xl text-slate-200 mb-6 font-bold">
+                Backend · Frontend Developer
+            </h2>
+
+            <p class="text-lg text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                새로운 기술에 도전하고, 사용자 중심의 솔루션을 만드는 것을 즐기는 개발자입니다.
+            </p>
+
+            <div class="flex gap-4 justify-center">
+                <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-indigo-500/50 transition-all">
+                    연락하기
+                </a>
+                <a href="#projects" class="px-8 py-3 border-2 border-indigo-500 text-indigo-400 rounded-lg font-semibold hover:bg-indigo-500 hover:text-white transition-all">
+                    포트폴리오 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-gradient-to-b from-slate-800 via-cyan-900 to-slate-800 bg-opacity-30">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">
+                <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                    소개
+                </span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-slate-700 bg-opacity-50 rounded-lg p-8 border border-slate-600 fade-in">
+                    <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                        안녕하세요! 저는 항상 새로운 것에 도전하고 싶은 개발자입니다.
+                    </p>
+
+                    <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                        Backend부터 Frontend까지 전체 스택의 개발 경험을 가지고 있으며, 각 기술의 깊이를 이해하면서도
+                        전체적인 시스템을 설계할 수 있는 능력을 갖추고 있습니다.
+                    </p>
+
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        사용자 경험을 최우선으로 생각하면서도, 코드의 품질과 유지보수성을 함께 고려하는 개발자가 되기 위해
+                        끊임없이 학습하고 성장하고 있습니다.
+                    </p>
+                </div>
+
+                <div class="flex justify-center fade-in tablet-device">
+                    <div class="w-full h-80 tablet-screen">
+                        <div class="screen-content">
+                            <div class="programmer-silhouette">
+                                <div class="text-center">
+                                    <div class="text-7xl mb-4">
+                                        <i class="fas fa-laptop text-white" style="text-shadow: 0 0 30px rgba(255,255,255,0.5);"></i>
+                                    </div>
+                                    <div class="text-white text-sm font-semibold mt-4 opacity-90">
+                                        <span class="inline-block">$ lucydev<span class="code-cursor">_</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">
+                <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                    기술 스택
+                </span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- HTML -->
+                <div class="skill-card bg-slate-800 bg-opacity-50 rounded-lg p-6 border border-slate-700 hover:border-indigo-500 fade-in">
+                    <div class="text-4xl mb-4 text-orange-400">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">HTML</h3>
+                    <p class="text-slate-400 text-sm">의미있는 마크업</p>
+                </div>
+
+                <!-- CSS -->
+                <div class="skill-card bg-slate-800 bg-opacity-50 rounded-lg p-6 border border-slate-700 hover:border-indigo-500 fade-in">
+                    <div class="text-4xl mb-4 text-blue-400">
+                        <i class="fab fa-css3"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">CSS</h3>
+                    <p class="text-slate-400 text-sm">반응형 디자인</p>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-card bg-slate-800 bg-opacity-50 rounded-lg p-6 border border-slate-700 hover:border-indigo-500 fade-in">
+                    <div class="text-4xl mb-4 text-yellow-400">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">JavaScript</h3>
+                    <p class="text-slate-400 text-sm">인터랙티브 웹</p>
+                </div>
+
+                <!-- Backend -->
+                <div class="skill-card bg-slate-800 bg-opacity-50 rounded-lg p-6 border border-slate-700 hover:border-indigo-500 fade-in">
+                    <div class="text-4xl mb-4 text-green-400">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Backend</h3>
+                    <p class="text-slate-400 text-sm">API 설계 및 구축</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-slate-800 bg-opacity-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">
+                <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                    프로젝트
+                </span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-slate-700 bg-opacity-50 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-500 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-globe text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">포트폴리오 사이트</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            반응형 포트폴리오 웹사이트. HTML, CSS, JavaScript로 제작했습니다.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-indigo-900 text-indigo-200 px-3 py-1 rounded">HTML</span>
+                            <span class="text-xs bg-indigo-900 text-indigo-200 px-3 py-1 rounded">CSS</span>
+                            <span class="text-xs bg-indigo-900 text-indigo-200 px-3 py-1 rounded">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-slate-700 bg-opacity-50 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-500 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-database text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">RESTful API</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            확장 가능한 백엔드 API. 데이터베이스 설계 및 인증 기능 구현.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-purple-900 text-purple-200 px-3 py-1 rounded">Backend</span>
+                            <span class="text-xs bg-purple-900 text-purple-200 px-3 py-1 rounded">Database</span>
+                            <span class="text-xs bg-purple-900 text-purple-200 px-3 py-1 rounded">API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-slate-700 bg-opacity-50 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-500 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">모바일 앱</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            크로스플랫폼 모바일 애플리케이션. 직관적인 UI/UX 설계.
+                        </p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-blue-900 text-blue-200 px-3 py-1 rounded">Frontend</span>
+                            <span class="text-xs bg-blue-900 text-blue-200 px-3 py-1 rounded">Mobile</span>
+                            <span class="text-xs bg-blue-900 text-blue-200 px-3 py-1 rounded">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center fade-in">
+                <span class="bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                    연락처
+                </span>
+            </h2>
+
+            <div class="bg-slate-800 bg-opacity-50 rounded-lg p-8 border border-slate-600 text-center fade-in">
+                <p class="text-lg text-slate-300 mb-8">
+                    새로운 기회나 협업에 관심이 있으신가요?<br>
+                    언제든지 연락 주세요!
+                </p>
+
+                <div class="flex flex-col items-center gap-6">
+                    <!-- Email -->
+                    <a href="mailto:hymin25@gmail.com" class="flex items-center gap-3 text-indigo-400 hover:text-indigo-300 transition-colors">
+                        <i class="fas fa-envelope text-2xl"></i>
+                        <span class="text-xl font-semibold">hymin25@gmail.com</span>
+                    </a>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-8 mt-6">
+                        <a href="#" class="w-12 h-12 rounded-full bg-slate-700 hover:bg-indigo-600 flex items-center justify-center transition-all">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-slate-700 hover:bg-indigo-600 flex items-center justify-center transition-all">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-slate-700 hover:bg-indigo-600 flex items-center justify-center transition-all">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 px-6">
+        <div class="max-w-6xl mx-auto text-center text-slate-400">
+            <p>&copy; 2024 Lucy. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const navLinks = mobileNav.querySelectorAll('a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
